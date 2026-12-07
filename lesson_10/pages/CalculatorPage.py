@@ -20,7 +20,8 @@ class CalculatorPage:
                      "webdriver-java/slow-calculator.html"):
         self.driver = driver
         self.driver.get(url)
-        self.wait = WebDriverWait(self.driver, 10)
+        self.wait = WebDriverWait(self.driver,10)
+        self.delay = 0
 
     @allure.step("Очистка поля и ввод задержки")
     def set_delay(self, value):
@@ -29,6 +30,7 @@ class CalculatorPage:
 
             :param value: int — время задержки в секундах.
         """
+        self.delay = int(value)
         delay_input = self.wait.until(EC.presence_of_element_located(
             self.DELAY_INPUT
         ))
@@ -48,11 +50,12 @@ class CalculatorPage:
 
 
     @allure.step("Ожидание результата 45 секунд")
-    def wait_result(self, expected, timeout=45):
+    def wait_result(self, expected):
         """
             Ожидает появления ожидаемого результата
              на экране калькулятора через 45 секунд
         """
+        timeout = self.delay + 10
         WebDriverWait(self.driver, timeout).until(
             EC.text_to_be_present_in_element(self.RESULT_TEXT, expected))
 
