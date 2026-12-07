@@ -1,7 +1,6 @@
 from pages.CalculatorPage import CalculatorPage
 import allure
 
-
 @allure.title("Тестирование калькулятора")
 @allure.description("Тест проверяет работу калькулятора"
                     "задержку по времени,"

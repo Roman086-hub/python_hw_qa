@@ -41,7 +41,7 @@ class CalculatorPage:
     def calculate(self):
         """
             Нажимает на несколько кнопок калькулятора по очереди:
-            7, +, 8, =.
+            7, +, 8, =
         """
         self.driver.find_element(*self.BUTTON_7).click()
         self.driver.find_element(*self.BUTTON_PLUS).click()
