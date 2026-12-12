@@ -85,4 +85,4 @@ class ShopPage:
         """
         total = self.wait.until(EC.presence_of_element_located(
             self.SUMMARY_TOTAL))
-        return total.text.strip().replace("Total: ", "")
+        return total.text.strip()

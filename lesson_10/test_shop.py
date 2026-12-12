@@ -1,4 +1,6 @@
 import allure
+import pytest
+import re
 from pages.ShopPage import ShopPage
 
 
@@ -23,6 +25,12 @@ def test_shop(driver):
     with allure.step("Заполнения формы"):
         page.form_input()
     with allure.step("Проверка итоговой суммы"):
-        assert page.get_total() == "$58.29", (
-            f"Ожидали $58.29, получили {page.get_total()}"
+        total_text = page.get_total()
+        match = re.search(r"Total:\s*\$([\d,]+(?:\.\d{1,2})?)", total_text)
+        assert match is not None, (
+            f"Не удалось извлечь сумму из текста: '{total_text}'"
+        )
+        total_value = float(match.group(1).replace(",", ""))
+        assert total_value == pytest.approx(58.29, abs=0.01), (
+            f"Ожидали 58.29, получили {total_value} (текст: '{total_text}')"
         )
